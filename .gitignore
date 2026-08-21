@@ -1,0 +1,27 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+
+# Fetched with src.data.fetch
+data/*
+!data/.gitkeep
+
+# Downloaded from Hugging Face
+checkpoints/*
+!checkpoints/.gitkeep
+*.bin
+*.safetensors
+
+# Run outputs
+predictions/*
+!predictions/.gitkeep
+results/
+
+.cache/
+hf_cache/

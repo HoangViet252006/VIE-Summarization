@@ -1,0 +1,76 @@
+system_id: X5+2@xlsum
+description: "XL-Sum X5 stacked with the repetition penalty."
+
+seed: 42
+
+data:
+  dataset: xlsum
+  train_split: train
+  eval_split: validation_sample500
+  test_split: test
+  train_subsample: null
+  input_construction: head_truncation
+
+model:
+  name_or_path: VietAI/vit5-base
+  max_source_length: 1024
+  max_target_length: 256
+  dropout_rate: 0.1
+
+  segments:
+    mode: sentence
+    chunk_size: 64
+    max_segments: 64
+    d_seg: 256
+    n_seg_layers: 2
+    n_seg_heads: 4
+    seg_ffn: 512
+    dropout: 0.1
+    layers: all
+    init_gate: -2.0
+    init_lambda: -2.0
+
+preprocessing:
+  task_prefix: ""
+  append_eos: true
+
+training:
+  optim: adafactor
+  learning_rate: 1.0e-3
+  lr_scheduler_type: constant_with_warmup
+  warmup_steps: 100
+  weight_decay: 0.0
+  label_smoothing_factor: 0.0
+
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 32
+  per_device_eval_batch_size: 4
+
+  num_train_epochs: 7
+  max_steps: null
+  early_stopping_patience: 2
+  early_stopping_threshold: 0.0
+
+  precision: auto
+  gradient_checkpointing: false
+  group_by_length: true
+  dataloader_num_workers: 2
+
+  eval_strategy: epoch
+  save_strategy: epoch
+  save_total_limit: 2
+  load_best_model_at_end: true
+  metric_for_best_model: rougeL
+  eval_num_beams: 1
+  logging_steps: 25
+
+  repetition_penalty_lambda: 1.0
+  repetition_penalty_window: 0
+
+decoding:
+  num_beams: 4
+  no_repeat_ngram_size: 0
+  length_penalty: 1.0
+  min_new_tokens: 0
+  max_new_tokens: 256
+  early_stopping: true

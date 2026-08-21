@@ -1,0 +1,19 @@
+system_id: S1
+description: "TextRank extractive baseline, sentence count matched to Lead-3."
+
+seed: 42
+
+data:
+  dataset: vietnews
+  test_split: test
+
+model:
+  type: extractive
+  method: textrank
+  num_sentences: 3
+  damping: 0.85
+  max_iter: 100
+  tolerance: 1.0e-6
+  similarity: tfidf_cosine
+  word_segment: true
+  preserve_document_order: true

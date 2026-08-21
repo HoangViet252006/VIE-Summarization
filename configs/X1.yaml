@@ -1,0 +1,59 @@
+system_id: X1
+description: "Baseline + salience-guided input selection (lead-3 + TextRank) at 512 tokens."
+
+seed: 42
+
+data:
+  dataset: wikilingua
+  train_split: train
+  eval_split: validation
+  test_split: test
+  train_subsample: null
+  input_construction: lead_textrank
+  lead_sentences: 3
+
+model:
+  name_or_path: VietAI/vit5-base
+  max_source_length: 512
+  max_target_length: 256
+  dropout_rate: 0.1
+
+preprocessing:
+  task_prefix: ""
+  append_eos: true
+
+training:
+  optim: adamw_torch
+  learning_rate: 1.0e-5
+  lr_scheduler_type: linear
+  warmup_ratio: 0.05
+  weight_decay: 0.01
+  label_smoothing_factor: 0.0
+
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 1
+  per_device_eval_batch_size: 4
+
+  num_train_epochs: 10
+  max_steps: null
+
+  precision: fp16
+  gradient_checkpointing: false
+  group_by_length: true
+  dataloader_num_workers: 2
+
+  eval_strategy: epoch
+  save_strategy: epoch
+  save_total_limit: 1
+  load_best_model_at_end: true
+  metric_for_best_model: rougeL
+  eval_num_beams: 1
+  logging_steps: 50
+
+decoding:
+  num_beams: 4
+  no_repeat_ngram_size: 0
+  length_penalty: 1.0
+  min_new_tokens: 0
+  max_new_tokens: 256
+  early_stopping: true

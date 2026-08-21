@@ -1,0 +1,13 @@
+system_id: S0
+description: "Lead-3 extractive baseline."
+
+seed: 42
+
+data:
+  dataset: vietnews
+  test_split: test
+
+model:
+  type: extractive
+  method: lead
+  num_sentences: 3

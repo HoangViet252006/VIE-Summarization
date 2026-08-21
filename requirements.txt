@@ -1,0 +1,31 @@
+# Pinned from a verified install: Python 3.12, macOS arm64 (MPS) / Colab-Kaggle T4-P100.
+# On Colab, use the preinstalled torch:
+#   grep -v '^torch==' requirements.txt > /tmp/req.txt && pip install -r /tmp/req.txt
+
+torch==2.13.0
+transformers==4.46.3   # 5.x cannot load the ViT5 tokenizer; do not bump
+datasets==5.0.1
+accelerate==1.14.0
+sentencepiece==0.2.2
+peft==0.20.0
+huggingface-hub>=0.25.0
+
+rouge-score==0.1.2
+absl-py==2.5.0
+nltk==3.10.1
+bert-score==0.3.13     # install with --no-deps: its loose pins pull transformers off 4.46.3
+
+underthesea==9.5.0
+datasketch==2.0.0
+
+numpy==2.5.1
+pandas==3.0.5
+scipy==1.18.0
+scikit-learn==1.9.0
+
+fastapi==0.121.2
+uvicorn==0.38.0
+
+PyYAML==6.0.3
+matplotlib==3.11.1
+tqdm==4.70.0

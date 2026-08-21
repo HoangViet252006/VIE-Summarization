@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TL;DR tiếng Việt</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --panel-2:#fbfcfd; --ink:#12151a; --ink-2:#4b5563;
+  --ink-3:#8b93a1; --line:#e3e6eb; --line-2:#eef0f4;
+  --accent:#4f46e5; --accent-ink:#ffffff; --accent-soft:#eef0ff;
+  --ours:#4f46e5; --ours-bg:#eef0ff; --rel:#a16207; --rel-bg:#fdf5e3;
+  --ext:#475569; --ext-bg:#eef1f5;
+  --flag:#b42318; --flag-bg:#fdeceb; --flag-line:#f3b5b0;
+  --ok:#0f7b52;
+  --radius:14px; --shadow:0 1px 2px rgba(16,20,30,.05), 0 8px 24px rgba(16,20,30,.05);
+}
+[data-theme="dark"]{
+  --bg:#0e1014; --panel:#161a21; --panel-2:#12161c; --ink:#eef1f6; --ink-2:#a8b0bd;
+  --ink-3:#6b7482; --line:#252b35; --line-2:#1d222a;
+  --accent:#818cf8; --accent-ink:#12151a; --accent-soft:#1e2233;
+  --ours:#a5b4fc; --ours-bg:#1e2233; --rel:#e0b44a; --rel-bg:#2a2416;
+  --ext:#9aa5b4; --ext-bg:#1e242c;
+  --flag:#ff8f86; --flag-bg:#31191a; --flag-line:#5d2a29;
+  --ok:#4ade80;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Inter",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,textarea{font:inherit;color:inherit}
+header{
+  border-bottom:1px solid var(--line); background:var(--panel);
+  position:sticky; top:0; z-index:20;
+}
+.head-in{
+  max-width:1320px; margin:0 auto; padding:14px 22px;
+  display:flex; align-items:center; gap:14px;
+}
+.brand{font-weight:680; letter-spacing:-.02em; font-size:17px; display:flex; align-items:center; gap:9px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.brand small{display:block;font-weight:420;font-size:12.5px;color:var(--ink-3);letter-spacing:0}
+.spacer{flex:1}
+.ghost{
+  background:transparent;border:1px solid var(--line);border-radius:9px;
+  padding:7px 11px;cursor:pointer;color:var(--ink-2);font-size:13px;
+}
+.ghost:hover{border-color:var(--ink-3);color:var(--ink)}
+.wrap{max-width:1320px;margin:0 auto;padding:22px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+/* Sticky, but never taller than the viewport: on a 13" laptop the panel overflows and the
+   "Tóm tắt" button ends up permanently below the fold, unreachable by scrolling because a
+   sticky element does not scroll with the page. Internal overflow keeps it usable. */
+.left{position:sticky;top:78px;max-height:calc(100vh - 100px);overflow-y:auto}
+@media (max-width:1000px){.left{position:static;max-height:none;overflow:visible}}
+.sec{padding:16px 17px;border-bottom:1px solid var(--line-2)}
+.sec:last-child{border-bottom:0}
+.label{font-size:11.5px;font-weight:640;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  border:1px solid var(--line);background:var(--panel-2);border-radius:999px;
+  padding:5px 11px;font-size:12.5px;cursor:pointer;color:var(--ink-2);
+}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+textarea{
+  width:100%;min-height:230px;resize:vertical;padding:13px;border-radius:11px;
+  border:1px solid var(--line);background:var(--panel-2);line-height:1.65;
+}
+textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.count{margin-top:8px;font-size:12.5px;color:var(--ink-3);display:flex;gap:12px}
+.mlist{display:flex;flex-direction:column;gap:7px}
+.m{
+  display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);
+  border-radius:11px;cursor:pointer;background:var(--panel-2);transition:border-color .12s,background .12s;
+}
+.m:hover{border-color:var(--ink-3)}
+.m.on{border-color:var(--accent);background:var(--accent-soft)}
+.m.off{opacity:.5;cursor:not-allowed}
+.m input{margin:3px 0 0;accent-color:var(--accent);flex:none;width:15px;height:15px}
+.m-name{font-weight:600;font-size:14px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.m-tag{font-size:12.5px;color:var(--ink-3);margin-top:2px}
+.badge{font-size:10.5px;font-weight:660;letter-spacing:.03em;padding:2px 7px;border-radius:999px;text-transform:uppercase}
+.b-ours{background:var(--ours-bg);color:var(--ours)}
+.b-released{background:var(--rel-bg);color:var(--rel)}
+.b-baseline{background:var(--ext-bg);color:var(--ext)}
+.go{
+  width:100%;background:var(--accent);color:var(--accent-ink);border:0;border-radius:11px;
+  padding:13px;font-weight:640;font-size:15px;cursor:pointer;
+}
+.go:hover{filter:brightness(1.07)}
+.go:disabled{opacity:.5;cursor:not-allowed;filter:none}
+.opt{display:flex;align-items:flex-start;gap:9px;margin-top:12px;font-size:13px;color:var(--ink-2);cursor:pointer}
+.opt input{margin:3px 0 0;accent-color:var(--accent);flex:none}
+.results{display:flex;flex-direction:column;gap:16px}
+.empty{
+  padding:56px 26px;text-align:center;color:var(--ink-3);
+  border:1px dashed var(--line);border-radius:var(--radius);background:var(--panel-2);
+}
+.empty h3{margin:0 0 7px;color:var(--ink-2);font-size:15.5px;font-weight:600}
+.empty p{margin:0;font-size:13.5px;max-width:44ch;margin-inline:auto}
+.card-h{display:flex;align-items:center;gap:9px;padding:13px 17px;border-bottom:1px solid var(--line-2);flex-wrap:wrap}
+.card-h h3{margin:0;font-size:15px;font-weight:640}
+.time{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.sum{padding:16px 17px;font-size:16.5px;line-height:1.75}
+.sum.pending{color:var(--ink-3);font-size:14.5px;font-style:italic}
+.sum.err{color:var(--flag);font-size:13.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.6}
+mark.u{background:var(--flag-bg);color:var(--flag);border-bottom:1.5px solid var(--flag-line);border-radius:2px;padding:0 1px}
+.stats{display:flex;flex-wrap:wrap;gap:7px;padding:0 17px 15px}
+.stat{
+  background:var(--panel-2);border:1px solid var(--line);border-radius:8px;
+  padding:5px 10px;font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;
+}
+.stat b{color:var(--ink);font-weight:640}
+.stat.warn{background:var(--flag-bg);border-color:var(--flag-line);color:var(--flag)}
+.stat.warn b{color:var(--flag)}
+.foot{padding:11px 17px;border-top:1px solid var(--line-2);background:var(--panel-2);border-radius:0 0 var(--radius) var(--radius)}
+.foot summary{cursor:pointer;font-size:12.5px;color:var(--ink-3);list-style:none}
+.foot summary::-webkit-details-marker{display:none}
+.foot summary::before{content:"▸ ";font-size:10px}
+.foot[open] summary::before{content:"▾ "}
+.foot p{margin:9px 0 0;font-size:13px;color:var(--ink-2);line-height:1.65}
+.foot .scores{margin-top:9px;font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:s .7s linear infinite;vertical-align:-2px;margin-right:7px}
+@keyframes s{to{transform:rotate(360deg)}}
+.legend{font-size:12.5px;color:var(--ink-3);padding:0 2px 2px}
+.legend mark{font-size:12.5px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>TL;DR tiếng Việt
+        <small>Tóm tắt văn bản tiếng Việt · so sánh trực tiếp giữa các hệ thống</small>
+      </span>
+    </div>
+    <div class="spacer"></div>
+    <button class="ghost" id="theme">Giao diện tối</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- ------------------------------------------------------------- input -->
+  <div class="panel left">
+    <div class="sec">
+      <p class="label">Bài mẫu</p>
+      <div class="chips" id="samples"><span style="color:var(--ink-3);font-size:12.5px">đang tải…</span></div>
+    </div>
+
+    <div class="sec">
+      <p class="label">Văn bản cần tóm tắt</p>
+      <textarea id="text" placeholder="Dán một bài báo, bài hướng dẫn hoặc văn bản dài bất kỳ bằng tiếng Việt…"></textarea>
+      <div class="count"><span id="c-char">0 ký tự</span><span id="c-word">0 từ</span></div>
+    </div>
+
+    <div class="sec">
+      <p class="label">Chọn mô hình để so sánh</p>
+      <div class="mlist" id="models"></div>
+    </div>
+
+    <div class="sec">
+      <button class="go" id="run">Tóm tắt</button>
+      <label class="opt">
+        <input type="checkbox" id="hl" checked>
+        <span>Tô đỏ từ ngoài văn bản gốc</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- ----------------------------------------------------------- results -->
+  <div>
+    <div class="results" id="out">
+      <div class="empty">
+        <h3>Chưa có kết quả</h3>
+        <p>Chọn một bài mẫu hoặc dán văn bản của bạn, tick các mô hình muốn so sánh, rồi bấm <b>Tóm tắt</b>. Mỗi mô hình sẽ hiện một thẻ riêng để bạn đặt cạnh nhau mà đối chiếu.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+let MODELS = [], SAMPLES = [], selected = new Set();
+
+/* ---------------------------------------------------------------- theme */
+const savedTheme = localStorage.getItem("tldr-theme");
+if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+const syncTheme = () => {
+  const dark = document.documentElement.dataset.theme === "dark";
+  $("#theme").textContent = dark ? "Giao diện sáng" : "Giao diện tối";
+};
+$("#theme").onclick = () => {
+  const dark = document.documentElement.dataset.theme === "dark";
+  document.documentElement.dataset.theme = dark ? "light" : "dark";
+  localStorage.setItem("tldr-theme", dark ? "light" : "dark");
+  syncTheme();
+};
+syncTheme();
+
+/* ---------------------------------------------------------------- counts */
+const counts = () => {
+  const t = $("#text").value;
+  $("#c-char").textContent = t.length.toLocaleString("vi-VN") + " ký tự";
+  $("#c-word").textContent = (t.trim() ? t.trim().split(/\s+/).length : 0).toLocaleString("vi-VN") + " từ";
+};
+$("#text").addEventListener("input", counts);
+
+/* ---------------------------------------------------------------- boot */
+const BADGE = { ours: ["b-ours","nhóm"], released: ["b-released","đã phát hành"], baseline: ["b-baseline","ngưỡng sàn"] };
+
+async function boot() {
+  [MODELS, SAMPLES] = await Promise.all([
+    fetch("/api/models").then(r => r.json()),
+    fetch("/api/samples").then(r => r.json()),
+  ]);
+
+  $("#samples").innerHTML = "";
+  SAMPLES.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.textContent = "Tin tức " + (i + 1);
+    b.title = s.label;
+    b.onclick = () => { $("#text").value = s.text; counts(); window.scrollTo({top:0,behavior:"smooth"}); };
+    $("#samples").appendChild(b);
+  });
+
+  const box = $("#models");
+  MODELS.forEach(m => {
+    const on = m.available;
+    if (on) selected.add(m.id);
+    const [cls, txt] = BADGE[m.origin] || BADGE.baseline;
+    const el = document.createElement("label");
+    el.className = "m" + (on ? " on" : " off");
+    el.innerHTML = `
+      <input type="checkbox" ${on ? "checked" : "disabled"} value="${m.id}">
+      <span>
+        <span class="m-name">${m.name}<span class="badge ${cls}">${txt}</span></span>
+        <span class="m-tag">${on ? m.tagline + " · " + m.output_shape
+            + (m.needs_download ? " · tải ~900MB ở lần chạy đầu" : "")
+          : "Thiếu trọng số — xem app/README.md"}</span>
+      </span>`;
+    const cb = el.querySelector("input");
+    cb.onchange = () => {
+      cb.checked ? selected.add(m.id) : selected.delete(m.id);
+      el.classList.toggle("on", cb.checked);
+    };
+    box.appendChild(el);
+  });
+}
+
+/* ---------------------------------------------------------------- render */
+const pct = x => (x * 100).toFixed(1) + "%";
+
+function card(m) {
+  const [cls, txt] = BADGE[m.origin] || BADGE.baseline;
+  const el = document.createElement("div");
+  el.className = "panel";
+  el.innerHTML = `
+    <div class="card-h">
+      <h3>${m.name}</h3>
+      <span class="badge ${cls}">${txt}</span>
+      <span class="spacer"></span>
+      <span class="time" data-time></span>
+    </div>
+    <div class="sum pending" data-sum><span class="spin"></span>đang chạy…</div>
+    <div class="stats" data-stats></div>
+    <details class="foot">
+      <summary>Về mô hình này</summary>
+      <p>${m.detail}</p>
+      <div class="scores" data-scores></div>
+    </details>`;
+  const s = m.test_scores || {};
+  if (s.rougeL != null) {
+    el.querySelector("[data-scores]").textContent =
+      `Điểm trên tập test (${s.dataset}, n=${Number(s.n_items).toLocaleString("vi-VN")}, ` +
+      `ROUGE âm tiết): R-1 ${s.rouge1} · R-2 ${s.rouge2} · R-L ${s.rougeL}` +
+      (s.repeated_3gram != null ? ` · lặp 3-gram ${s.repeated_3gram}` : "");
+  }
+  return el;
+}
+
+function fill(el, r, m) {
+  const sum = el.querySelector("[data-sum]");
+  const stats = el.querySelector("[data-stats]");
+  el.querySelector("[data-time]").textContent = r.elapsed_ms != null ? r.elapsed_ms + " ms" : "";
+
+  if (r.error) {
+    sum.className = "sum err";
+    sum.textContent = r.error;
+    return;
+  }
+
+  sum.className = "sum";
+  sum.innerHTML = "";
+  const hl = $("#hl").checked;
+  r.segments.forEach(seg => {
+    if (seg.u && hl) {
+      const mk = document.createElement("mark");
+      mk.className = "u";
+      mk.textContent = seg.t;
+      mk.title = "Từ này không xuất hiện trong văn bản gốc";
+      sum.appendChild(mk);
+    } else {
+      sum.appendChild(document.createTextNode(seg.t));
+    }
+  });
+
+  // 0.20: the WikiLingua systems sit at ~0.07 mean and the XL-Sum ones at ~0.25 (measured
+  // 16/08/2026 over both full test sets), so this separates the two regimes rather than
+  // colouring every card red.
+  const warn = r.unsupported_rate >= 0.20;
+  stats.innerHTML = `
+    <span class="stat"><b>${r.words}</b> từ</span>
+    <span class="stat"><b>${r.sentences}</b> câu</span>
+    <span class="stat">nén còn <b>${pct(r.compression)}</b></span>
+    <span class="stat${r.repeated_3gram > 0.1 ? " warn" : ""}">lặp 3-gram <b>${r.repeated_3gram.toFixed(3)}</b></span>
+    <span class="stat${warn ? " warn" : ""}">ngoài văn bản gốc <b>${pct(r.unsupported_rate)}</b>
+      (${r.unsupported_count}/${r.content_count} từ)</span>`;
+}
+
+/* ---------------------------------------------------------------- run */
+$("#run").onclick = async () => {
+  const text = $("#text").value.trim();
+  if (!text) { $("#text").focus(); return; }
+  const ids = MODELS.filter(m => selected.has(m.id)).map(m => m.id);
+  if (!ids.length) return;
+
+  $("#run").disabled = true;
+  const out = $("#out");
+  out.innerHTML = "";
+  const legend = document.createElement("div");
+  legend.className = "legend";
+  legend.innerHTML = `Văn bản gốc: <b>${text.trim().split(/\s+/).length}</b> từ. ` +
+    `Phần <mark class="u">tô đỏ</mark> là từ không có trong văn bản gốc.`;
+  out.appendChild(legend);
+
+  const cards = {};
+  ids.forEach(id => {
+    const m = MODELS.find(x => x.id === id);
+    cards[id] = card(m);
+    out.appendChild(cards[id]);
+  });
+
+  // One request per model, in parallel: a slow abstractive model must not hold up the
+  // extractive cards, which return in milliseconds.
+  await Promise.all(ids.map(async id => {
+    const m = MODELS.find(x => x.id === id);
+    try {
+      const res = await fetch("/api/summarize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, models: [id] }),
+      });
+      const data = await res.json();
+      fill(cards[id], data.error ? { error: data.error } : data.results[0], m);
+    } catch (e) {
+      fill(cards[id], { error: String(e) }, m);
+    }
+  }));
+
+  $("#run").disabled = false;
+};
+
+$("#hl").onchange = () => {
+  // Re-render highlighting without re-running any model.
+  document.querySelectorAll("mark.u").forEach(mk => {
+    if (!$("#hl").checked) mk.classList.add("off");
+  });
+  document.querySelectorAll(".sum mark.u").forEach(mk => {
+    mk.style.background = $("#hl").checked ? "" : "transparent";
+    mk.style.color = $("#hl").checked ? "" : "inherit";
+    mk.style.borderBottom = $("#hl").checked ? "" : "0";
+  });
+};
+
+boot();
+counts();
+</script>
+</body>
+</html>

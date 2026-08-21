@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vi-summarization"
+version = "0.1.0"
+description = "Vietnamese abstractive summarization"
+requires-python = ">=3.10"
+
+# Install with `pip install -e .` so `src` and `app` import without the repo root
+# on sys.path. Re-run after changing this list.
+[tool.setuptools.packages.find]
+include = ["src*", "app*"]
