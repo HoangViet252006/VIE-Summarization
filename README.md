@@ -14,6 +14,16 @@ Natural Language Processing course project, VNU University of Engineering and Te
 
 Supervisor: Dr. Trần Hồng Việt
 
+## Project Materials
+
+The main deliverables are provided in the repository:
+
+## Report and Presentation
+
+- [`CoRAS_report.pdf`](CoRAS_report.pdf) — Project report
+- [`CoRAS_presentation.pptx`](CoRAS_presentation.pptx) — Presentation slides
+
+
 ## Systems
 
 | ID | Name |
